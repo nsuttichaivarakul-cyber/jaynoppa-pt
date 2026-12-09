@@ -41,6 +41,7 @@
   function cur(p) { return page === p ? ' aria-current="page"' : ""; }
 
   var NAV = [
+    ["shop", "index.html#shop", "สินค้าทั้งหมด", "Shop all"],
     ["teeth", "teeth-whitening.html", "ชุดฟอกสีฟัน", "Teeth Whitening"],
     ["essentials", "77-essentials.html", "77 Essentials", "77 Essentials"],
     ["itgirl", "it-girl.html", "It Girl", "It Girl"],
@@ -54,6 +55,7 @@
   var header = document.querySelector("[data-include=header]");
   if (header) {
     header.outerHTML =
+      '<div class="topbar" data-en="Smile with Confidence · Free advice on LINE @whitelabth">Smile with Confidence · ปรึกษาฟรีทาง LINE @whitelabth</div>' +
       '<header class="site-header" id="top">' +
       '<div class="container nav">' +
       '<a class="logo" href="index.html" aria-label="WhiteLab home"><span class="logo-mark">W</span><span class="logo-word">WhiteLab</span></a>' +
@@ -84,7 +86,7 @@
       '<div class="footer-grid">' +
       '<div><a class="logo" href="index.html"><span class="logo-mark">W</span><span class="logo-word">WhiteLab</span></a>' +
       '<p style="margin-top:12px" data-en="Smile with Confidence ✨ Easy at-home smile care by WhiteLab Essentials.">Smile with Confidence ✨ ดูแลรอยยิ้มให้มั่นใจ ทำได้เองที่บ้าน</p></div>' +
-      '<div><h4 data-en="Products">สินค้า</h4>' + NAV.slice(0, 4).map(function (n) { return '<a href="' + n[1] + '">' + n[3] + "</a>"; }).join("") + "</div>" +
+      '<div><h4 data-en="Products">สินค้า</h4>' + NAV.slice(0, 5).map(function (n) { return '<a href="' + n[1] + '">' + n[3] + "</a>"; }).join("") + "</div>" +
       '<div><h4 data-en="Where to buy">ช่องทางสั่งซื้อ</h4><a href="' + LINKS.tiktok + '" target="_blank" rel="noopener">TikTok Shop</a><a href="' + LINKS.shopee + '" target="_blank" rel="noopener">Shopee</a><a href="' + LINKS.line + '" target="_blank" rel="noopener">LINE @whitelabth</a></div>' +
       '<div><h4 data-en="Follow us">ติดตามเรา</h4><a href="' + LINKS.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + LINKS.tiktok + '" target="_blank" rel="noopener">TikTok</a><a href="' + LINKS.facebook + '" target="_blank" rel="noopener">Facebook</a></div>' +
       "</div>" +
@@ -105,6 +107,10 @@
     document.querySelectorAll("[data-en]").forEach(function (el) {
       if (!el.hasAttribute("data-th")) el.setAttribute("data-th", el.innerHTML);
       el.innerHTML = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-th");
+    });
+    document.querySelectorAll("[data-en-placeholder]").forEach(function (el) {
+      if (!el.hasAttribute("data-th-placeholder")) el.setAttribute("data-th-placeholder", el.placeholder);
+      el.placeholder = lang === "en" ? el.getAttribute("data-en-placeholder") : el.getAttribute("data-th-placeholder");
     });
     document.querySelectorAll(".lang-toggle button").forEach(function (b) {
       var on = b.getAttribute("data-lang") === lang;
@@ -138,6 +144,33 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  // ---- 5b. Shop grid: filter chips + search ----
+  var grid = document.querySelector(".shop-grid");
+  if (grid) {
+    var tiles = grid.querySelectorAll(".tile");
+    var search = document.getElementById("search");
+    var empty = document.querySelector(".empty");
+    var current = "all";
+    function applyFilter() {
+      var q = search ? search.value.trim().toLowerCase() : "";
+      var shown = 0;
+      tiles.forEach(function (t) {
+        var ok = (current === "all" || t.getAttribute("data-cat") === current) && (!q || t.textContent.toLowerCase().indexOf(q) !== -1);
+        t.hidden = !ok;
+        if (ok) { shown++; t.classList.add("is-in"); }
+      });
+      if (empty) empty.style.display = shown ? "none" : "block";
+    }
+    document.querySelectorAll("[data-filter]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        current = b.getAttribute("data-filter");
+        document.querySelectorAll("[data-filter]").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+        applyFilter();
+      });
+    });
+    if (search) search.addEventListener("input", applyFilter);
+  }
 
   // ---- 6. Reveal on scroll ----
   var items = document.querySelectorAll(".reveal");
