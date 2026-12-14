@@ -4,273 +4,260 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow"><!-- mockup: remove at launch -->
-  <title>WhiteLab — Smile with Confidence</title>
+  <title>WhiteLab: Smile with Confidence</title>
+  <meta name="description" content="At-home teeth whitening and everyday essentials, designed in Bangkok.">
   <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="css/tokens.css">
   <style>
-    /* Global-brand concept: English-first, one master brand, clean retail layout */
+    /* Home page v2 (14 Dec 2026): same layout, colours and photos as index.html.
+       Fixes from the design review: photo matches the button, every button goes somewhere,
+       readable text, bigger tap targets, plain section titles, no sample reviews. */
+    :root{
+      --white:#fff; --black:#1a1a1a; --text:#55524c; --soft:#66625b; --sand:#f4f1ec; --rule:#e0dcd4;
+      --on-dark:#d3cfc8; --footer:#111; --rule-dark:#3a3a3a; --mock-bg:#fef3c7; --mock-ink:#92400e; --portrait:#ddd2c3;
+    }
     *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:#fff;color:#1a1a1a;font:16px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-    img{display:block;max-width:100%}
+    html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--white);color:var(--black);font:16px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+    img{display:block;max-width:100%;height:auto}
     a{color:inherit;text-decoration:none}
-    h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0 0 .4em;letter-spacing:-.015em}
-    h1{font-size:clamp(2.6rem,6.4vw,5.4rem);line-height:1.04}
+    h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0 0 .4em;letter-spacing:-.015em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+    h1{font-size:clamp(2.75rem,6.4vw,5.4rem);line-height:1.04}
     h2{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.1}
     h3{font-size:1.25rem}
-    p{margin:0 0 1em;color:#55524c}
-    i{font-style:italic}
+    p{margin:0 0 1em;color:var(--text);text-wrap:pretty}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .join :focus-visible,footer :focus-visible{outline-color:var(--white)}
     .wrap{max-width:1360px;margin:0 auto;padding:0 5%}
     .sec{padding:88px 0}
-    .kicker{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px;color:#1a1a1a}
-    .muted{color:#8a867e;font-size:.82rem}
-    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;background:#1a1a1a;color:#fff;font:500 .78rem var(--font-body);letter-spacing:.12em;text-transform:uppercase;border:1px solid #1a1a1a;transition:background .2s,color .2s}
-    .btn:hover{background:#fff;color:#1a1a1a}
-    .btn--line{background:transparent;color:#1a1a1a}
-    .btn--line:hover{background:#1a1a1a;color:#fff}
-    .u{border-bottom:1px solid currentColor;padding-bottom:2px;font-size:.88rem}
+    .sec--sand{background:var(--sand)}
+    .note{color:var(--soft);font-size:.9rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;background:var(--black);color:var(--white);font:500 1rem/1 var(--font-body);border:1px solid var(--black);white-space:nowrap;transition:background-color .2s,color .2s}
+    .btn:hover,.btn:active{background:var(--white);color:var(--black)}
+    .btn--line{background:transparent;color:var(--black)}
+    .btn--line:hover,.btn--line:active{background:var(--black);color:var(--white)}
+    .u{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+    .u:hover{color:var(--accent)}
 
-    .mock{background:#fef3c7;color:#92400e;text-align:center;font-size:.72rem;padding:6px 5%}
-    .announce{background:#1a1a1a;color:#fff;text-align:center;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:10px 5%}
+    .mock{background:var(--mock-bg);color:var(--mock-ink);text-align:center;font-size:.8rem;line-height:1.45;padding:6px 5%}
+    .announce{background:var(--black);color:var(--white);text-align:center;font-size:.88rem;line-height:1.45;padding:9px 5%}
 
-    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid #ebe8e2}
-    .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;padding:0 5%}
-    .bar nav{display:none;gap:28px;font-size:.8rem}
-    .brand{font:800 1.8rem/1 var(--font-logo);letter-spacing:-.06em;justify-self:center}
-    .tools{display:flex;gap:18px;justify-self:end;align-items:center;font-size:.78rem}
-    .tools .region,.tools .search-link{display:none}
-    @media(max-width:999px){.brand{font-size:1.5rem}.bar{height:60px}}
-    .burger{justify-self:start;width:40px;height:40px;border:0;background:none;padding:0;cursor:pointer}
-    header.open .bar nav{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:#fff;padding:8px 5% 20px;border-bottom:1px solid #ebe8e2}
-    header.open .bar nav a{padding:14px 0;border-bottom:1px solid #ebe8e2;font:400 1.4rem var(--font-display)}
-    .burger span,.burger span::before,.burger span::after{display:block;width:22px;height:1.5px;background:#1a1a1a;position:relative;content:""}
+    header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--rule)}
+    .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;padding:0 5%}
+    .bar nav{display:none;gap:28px;font-size:.92rem}
+    .bar nav a,.tools a{display:inline-flex;align-items:center;min-height:44px}
+    .bar nav a:hover,.tools a:hover{text-decoration:underline;text-underline-offset:.3em}
+    .brand{display:inline-flex;align-items:center;min-height:44px;font:800 1.5rem/1 var(--font-logo);letter-spacing:-.06em;justify-self:center}
+    .tools{display:flex;gap:20px;justify-self:end;font-size:.92rem;white-space:nowrap}
+    .tools a{min-width:44px;justify-content:center}
+    .tools .ask{display:none}
+    .burger{justify-self:start;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer}
+    .burger span,.burger span::before,.burger span::after{display:block;width:22px;height:1.5px;background:var(--black);position:relative;content:""}
     .burger span::before{position:absolute;top:-7px}.burger span::after{position:absolute;top:7px}
+    header.open .bar nav{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--white);padding:8px 5% 20px;border-bottom:1px solid var(--rule)}
+    header.open .bar nav a{padding:12px 0;border-bottom:1px solid var(--rule);font:400 1.4rem var(--font-display)}
 
-    .hero{position:relative;background:#fff;display:grid}
-    .hero-media{margin:0;position:relative;background:#f3f1f4}
-    .hero-media img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
-    .hero-media figcaption{position:absolute;left:5%;bottom:18px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#585650}
-    .hero-copy{padding:48px 5% 36px;text-align:center}
+    .hero{display:grid}
+    .hero-media{margin:0;background:var(--sky);display:grid;align-content:center;padding:28px 0 22px}
+    /* crops the shop photo to the product only, and blends its white background into the panel */
+    .hero-media img{width:100%;height:auto;aspect-ratio:1024/590;object-fit:cover;object-position:50% 52%;mix-blend-mode:multiply}
+    .hero-media figcaption{padding:14px 5% 0;font-size:.95rem;text-align:center;color:var(--black)}
+    .hero-copy{padding:44px 5% 36px;text-align:center}
     .hero-copy p{font-size:1.1rem;max-width:520px;margin:0 auto 26px}
-    .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-copy .cta{justify-content:center}
 
-    .props{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid #ebe8e2}
-    .props div{padding:22px 5%;text-align:center;font-size:.8rem;border-top:1px solid #ebe8e2}
-    .props b{display:block;font:400 1.15rem var(--font-display);margin-bottom:2px}
-    .props div:nth-child(odd){border-right:1px solid #ebe8e2}
+    .props{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+    .props div{padding:22px 5%;text-align:center;font-size:.9rem;line-height:1.45;border-top:1px solid var(--rule);color:var(--text)}
+    .props b{display:block;font:400 1.25rem var(--font-display);color:var(--black);margin-bottom:2px}
+    .props div:nth-child(odd){border-right:1px solid var(--rule)}
 
-    .cats{display:grid;gap:14px}
-    .cat{position:relative;display:block;overflow:hidden;background:#f4f1ec}
-    .cat img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .7s}
-    .cat:hover img{transform:scale(1.04)}
-    .cat span{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;background:linear-gradient(0deg,rgba(255,255,255,.96),rgba(255,255,255,.8));display:flex;justify-content:space-between;align-items:baseline}
-    .cat b{font:400 1.5rem var(--font-display)}
+    .head{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 20px;flex-wrap:wrap;margin-bottom:32px}
+    .head h2{margin:0}
+    .cats{display:grid;gap:28px}
+    .cat{display:block}
+    .cat img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--sand)}
+    .cat b{display:block;padding-top:14px;font:400 1.6rem/1.2 var(--font-display)}
+    .cat span{font-size:.95rem;color:var(--text)}
+    .cat:hover b{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
 
-    .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
-    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 14px}
-    .p .ph{position:relative;aspect-ratio:1;background:#f4f1ec;overflow:hidden}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}
+    .p{display:flex;flex-direction:column}
+    .p .ph{aspect-ratio:1;background:var(--sand);overflow:hidden}
     .p .ph img{width:100%;height:100%;object-fit:cover}
-    .badge{position:absolute;top:10px;left:10px;background:#fff;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px}
-    .p h3{font:500 .95rem/1.35 var(--font-body);margin:14px 0 2px}
-    .p .line{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#8a867e;margin-top:12px;display:block}
-    .p .row{display:flex;justify-content:space-between;align-items:baseline;font-size:.85rem;color:#55524c}
-    .p .row strong{color:#1a1a1a;font-weight:500}
-    .add{margin-top:12px;width:100%;min-height:42px;border:1px solid #1a1a1a;background:#fff;font:500 .72rem var(--font-body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-    .add:hover{background:#1a1a1a;color:#fff}
+    .p h3{font:500 1rem/1.35 var(--font-body);letter-spacing:0;margin:14px 0 4px}
+    .p p{font-size:.9rem;line-height:1.5;margin:0}
+    .p .price{color:var(--black);margin:4px 0 14px}
+    .p .btn{margin-top:auto;min-height:46px;padding:0 8px;font-size:.95rem}
+    .shopnote{margin:32px 0 0}
 
-    .hero-product{display:grid;gap:40px;align-items:center}
-    .hero-product .ph{background:#f4f1ec}
-    .specs{list-style:none;padding:0;margin:24px 0;border-top:1px solid #ebe8e2}
-    .specs li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #ebe8e2;font-size:.9rem}
-    .specs li span:first-child{color:#8a867e}
+    .kit{display:grid;gap:36px;align-items:center}
+    .specs{margin:24px 0 28px;border-top:1px solid var(--rule)}
+    .specs div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+    .specs dt{color:var(--soft)}
+    .specs dd{margin:0}
 
-    .house{background:#f4f1ec}
-    .lines{display:grid;gap:1px;background:#ddd8cf;border:1px solid #ddd8cf;margin-top:40px}
-    .lines a{background:#f4f1ec;padding:32px 28px;display:block;transition:background .2s}
-    .lines a:hover{background:#fff}
-    .lines small{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#8a867e}
-    .lines h3{font-size:1.7rem;margin:8px 0 6px}
-    .lines p{font-size:.88rem;margin:0}
+    .lines{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:36px}
+    .lines a{background:var(--white);padding:28px;display:block;transition:background-color .2s}
+    .lines a:hover{background:var(--sand)}
+    .lines h3{font-size:1.7rem;margin:0 0 6px}
+    .lines p{margin:0}
 
-    .quotes{display:grid;gap:14px}
-    .q{border:1px solid #ebe8e2;padding:32px 28px}
-    .q p{font:italic 1.3rem/1.4 var(--font-display);color:#1a1a1a}
-    .sample{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:#fef3c7;color:#92400e;padding:2px 8px}
+    .founder{display:grid;gap:36px;align-items:center}
+    .portrait{aspect-ratio:4/5;background:var(--portrait);display:grid;place-items:center;text-align:center;font:400 1.6rem var(--font-display);color:var(--black)}
+    .portrait small{display:block;font:.95rem var(--font-body);color:#4b463e}
 
-    .founder{display:grid;gap:40px;align-items:center}
-    .portrait{aspect-ratio:4/5;background:#ddd2c3;display:grid;place-items:center;text-align:center;font:400 1.6rem var(--font-display);color:#55524c}
-    .portrait small{display:block;font:.75rem var(--font-body);color:#8a867e}
+    .join{background:var(--black);color:var(--white);text-align:center}
+    .join h2{color:var(--white)}
+    .join p{color:var(--on-dark);margin-bottom:26px}
+    .join .btn{background:var(--white);color:var(--black);border-color:var(--white)}
+    .join .btn:hover,.join .btn:active{background:transparent;color:var(--white)}
 
-    .join{background:#1a1a1a;color:#fff;text-align:center}
-    .join h2{color:#fff}.join p{color:#bdb9b2}
-    .join form{display:flex;max-width:480px;margin:28px auto 0;border:1px solid #fff}
-    .join input{flex:1;min-width:0;background:transparent;border:0;color:#fff;padding:0 16px;font:inherit;min-height:52px}
-    .join input::placeholder{color:#8a867e}
-    .join button{border:0;background:#fff;color:#1a1a1a;padding:0 22px;font:500 .74rem var(--font-body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-
-    footer{background:#111;color:#bdb9b2;padding:56px 0 40px;font-size:.84rem}
-    .fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
-    footer h4{font:500 .66rem var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:0 0 12px}
-    footer a{display:block;padding:3px 0;color:#e6e3de}
-    .legal{border-top:1px solid #333;margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.74rem}
-    .regionpick{border:1px solid #444;padding:8px 12px;color:#fff}
+    footer{background:var(--footer);color:var(--on-dark);padding:56px 0 40px;font-size:.95rem}
+    .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+    .fgrid > :first-child{grid-column:1/-1}
+    footer p{color:var(--on-dark);margin:6px 0 0}
+    footer .brand{color:var(--white)}
+    footer h3{font:500 1rem var(--font-body);letter-spacing:0;color:var(--white);margin:0 0 6px}
+    footer .fgrid div > a{display:flex;align-items:center;min-height:44px}
+    footer a:hover{text-decoration:underline;text-underline-offset:.22em}
+    .legal{border-top:1px solid var(--rule-dark);margin-top:36px;padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;font-size:.9rem}
+    .legal a{display:inline-flex;align-items:center;min-height:44px;color:var(--white)}
 
     @media(min-width:760px){
-      .props{grid-template-columns:repeat(4,1fr)}
-      .props div{border-top:0;border-right:1px solid #ebe8e2}
+      .props{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .props div{border-top:0;border-right:1px solid var(--rule)}
       .props div:last-child{border-right:0}
-      .cats{grid-template-columns:repeat(3,1fr)}
-      .grid{grid-template-columns:repeat(4,1fr);gap:40px 20px}
-      .lines{grid-template-columns:repeat(4,1fr)}
-      .quotes{grid-template-columns:repeat(3,1fr)}
+      .cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+      .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
+      .lines{grid-template-columns:repeat(4,minmax(0,1fr))}
       .fgrid{grid-template-columns:2fr 1fr 1fr 1fr}
+      .fgrid > :first-child{grid-column:auto}
     }
     @media(min-width:1000px){
       .sec{padding:120px 0}
+      .bar{height:70px}
       .bar nav{display:flex}
+      .brand{font-size:1.8rem}
       .burger{display:none}
-      .tools .region,.tools .search-link{display:inline}
-      .hero{grid-template-columns:1fr 1fr;align-items:center;min-height:min(86vh,760px)}
-      .hero-media{height:100%;order:2}
-      .hero-media img{height:100%;aspect-ratio:auto;min-height:560px}
-      .hero-copy{text-align:left;padding:64px 8% 64px 10%}
+      .tools .ask{display:inline-flex}
+      .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(80svh,700px)}
+      .hero-media{order:2}
+      .hero-copy{align-self:center;text-align:left;padding:48px 8% 48px 10%}
       .hero-copy p{margin-left:0}
-      .hero-copy .hero-cta{justify-content:flex-start}
-      .hero-product,.founder{grid-template-columns:1fr 1fr;gap:96px}
+      .hero-copy .cta{justify-content:flex-start}
+      .kit,.founder{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px}
     }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
 </head>
 <body>
-  <div class="mock">MOCKUP for review only · not the official WhiteLab website · product photos from WhiteLab's Shopee store</div>
-  <div class="announce">Smile with Confidence · Shop official on TikTok, Shopee and LINE</div>
+  <div class="mock">MOCKUP for review only. Not the official WhiteLab website. Product photos from WhiteLab's Shopee store.</div>
+  <div class="announce">Shop official on TikTok, Shopee and LINE</div>
 
   <header>
     <div class="bar">
-      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" onclick="var h=this.closest('header');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span></button>
-      <nav aria-label="Main" onclick="if(event.target.tagName==='A')this.closest('header').classList.remove('open')"><a href="#shop">Shop all</a><a href="#kit">Teeth whitening</a><a href="#house">Our brands</a><a href="#story">Our story</a></nav>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" onclick="var o=this.closest('header').classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span></button>
+      <nav aria-label="Main" onclick="if(event.target.tagName==='A'){var h=this.closest('header');h.classList.remove('open');h.querySelector('.burger').setAttribute('aria-expanded','false')}"><a href="#shop">Shop all</a><a href="#kit">Teeth whitening</a><a href="#house">Our brands</a><a href="#story">Our story</a></nav>
       <a class="brand" href="#top">WhiteLab</a>
-      <div class="tools"><span class="region">Thailand · ฿ THB</span><a href="th.html" lang="th" title="ภาษาไทย">EN / ไทย</a><a class="search-link" href="#shop">Search</a><a href="#shop">Bag (0)</a></div>
+      <div class="tools"><a class="ask" href="https://line.me/R/ti/p/@whitelabth" target="_blank" rel="noopener">Ask on LINE</a><a href="th.html" lang="th">ไทย</a></div>
     </div>
   </header>
 
   <main id="top">
-    <!-- HERO -->
+    <!-- HERO: the photo shows the same kit the button sells -->
     <section class="hero">
       <div class="hero-copy">
-        <span class="kicker">Oral care · Wellness · Beauty</span>
-        <h1>Smile with<br><i>confidence.</i></h1>
+        <h1>Smile with confidence</h1>
         <p>At-home teeth whitening and everyday essentials, designed in Bangkok.</p>
-        <div class="hero-cta"><a class="btn" href="#kit">Shop the kit</a><a class="btn btn--line" href="#shop">Explore all</a></div>
+        <div class="cta"><a class="btn" href="#kit">Shop the kit</a><a class="btn btn--line" href="#shop">See all products</a></div>
       </div>
       <figure class="hero-media">
-        <img src="https://down-th.img.susercontent.com/file/th-11134207-7ra0g-md77t89dej7p39" width="1024" height="1024" alt="WhiteLab Whitening Corrector, 30 ml">
-        <figcaption>The Whitening Corrector · 30 ml</figcaption>
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-81ztj-muaw2uudd0cq0a" width="1024" height="1024" fetchpriority="high" alt="Premium Teeth Whitening Kit: open blue box with four gel pens, LED mouthpiece and shade guide">
+        <figcaption>Premium Teeth Whitening Kit, ฿990</figcaption>
       </figure>
     </section>
 
-    <!-- VALUE PROPS (confirm each with WhiteLab) -->
+    <!-- FACTS: confirm each with WhiteLab, then delete "(to confirm)" -->
     <div class="props">
       <div><b>At home</b>No clinic appointment</div>
-      <div><b>40 uses</b>In every LED kit</div>
+      <div><b>40 uses</b>In every LED kit (to confirm)</div>
       <div><b>Thai FDA</b>Notified cosmetic (to confirm)</div>
-      <div><b>Live daily</b>Ask us on TikTok</div>
+      <div><b>Live daily</b>Ask us on TikTok (to confirm)</div>
     </div>
 
-    <!-- SHOP BY CATEGORY -->
     <section class="sec">
       <div class="wrap">
-        <div class="head"><div><span class="kicker">Shop by category</span><h2>Find your <i>ritual.</i></h2></div></div>
+        <div class="head"><h2>Shop by category</h2></div>
         <div class="cats">
-          <a class="cat" href="#kit"><img src="https://down-th.img.susercontent.com/file/th-11134207-81zto-mnsq5y22peko18" alt="" loading="lazy"><span><b>Oral care</b><small>Shop →</small></span></a>
-          <a class="cat" href="#shop"><img src="https://down-th.img.susercontent.com/file/th-11134207-81zto-mkkzp5pa1mv4e6" alt="" loading="lazy"><span><b>Wellness</b><small>Shop →</small></span></a>
-          <a class="cat" href="#shop"><img src="https://down-th.img.susercontent.com/file/th-11134207-81ztd-mkmal3c52h3a88" alt="" loading="lazy"><span><b>Beauty</b><small>Shop →</small></span></a>
+          <a class="cat" href="teeth-whitening.html"><img src="https://down-th.img.susercontent.com/file/th-11134207-81zto-mnsq5y22peko18" width="1024" height="1024" alt="" loading="lazy"><b>Oral care</b><span>Whitening kit, corrector, mouth spray</span></a>
+          <a class="cat" href="77-essentials.html"><img src="https://down-th.img.susercontent.com/file/th-11134207-81zto-mkkzp5pa1mv4e6" width="1024" height="1024" alt="" loading="lazy"><b>Wellness</b><span>Daily supplements and drinks</span></a>
+          <a class="cat" href="skinn.html"><img src="https://down-th.img.susercontent.com/file/th-11134207-81ztd-mkmal3c52h3a88" width="1024" height="1024" alt="" loading="lazy"><b>Beauty</b><span>Hydrogel masks and care</span></a>
         </div>
       </div>
     </section>
 
-    <!-- BESTSELLERS -->
     <section class="sec" id="shop" style="padding-top:0">
       <div class="wrap">
-        <div class="head"><div><span class="kicker">Bestsellers</span><h2>Loved <i>every day.</i></h2></div><a class="u" href="th.html#shop">View all 18 products</a></div>
+        <div class="head"><h2>Our products</h2><a class="u" href="th.html#shop">View all 18 products</a></div>
         <div class="grid">
-          <article class="p"><div class="ph"><span class="badge">Bestseller</span><img src="https://down-th.img.susercontent.com/file/th-11134207-81ztj-muaw2uudd0cq0a" alt="" loading="lazy"></div><span class="line">WhiteLab Oral Care</span><h3>Premium Teeth Whitening Kit</h3><div class="row"><span>LED kit · 40 uses</span><strong>฿990</strong></div><button class="add" type="button">Add to bag</button></article>
-          <article class="p"><div class="ph"><img src="https://down-th.img.susercontent.com/file/th-11134207-7ra0g-md77t89dej7p39" alt="" loading="lazy"></div><span class="line">WhiteLab Oral Care</span><h3>Whitening Corrector</h3><div class="row"><span>Purple corrector · 30 ml</span><strong>฿—</strong></div><button class="add" type="button">Add to bag</button></article>
-          <article class="p"><div class="ph"><span class="badge">New</span><img src="https://down-th.img.susercontent.com/file/th-11134207-81ztm-mwh2mngdynevdb" alt="" loading="lazy"></div><span class="line">77 Essentials</span><h3>Night Time Gummies</h3><div class="row"><span>30 gummies</span><strong>฿—</strong></div><button class="add" type="button">Add to bag</button></article>
-          <article class="p"><div class="ph"><img src="https://down-th.img.susercontent.com/file/th-11134207-81zth-mw7cyvdmwv807c" alt="" loading="lazy"></div><span class="line">It Gummy</span><h3>Peachy Daily Dose</h3><div class="row"><span>60 gummies</span><strong>฿—</strong></div><button class="add" type="button">Add to bag</button></article>
+          <article class="p"><div class="ph"><img src="https://down-th.img.susercontent.com/file/th-11134207-81ztj-muaw2uudd0cq0a" width="1024" height="1024" alt="" loading="lazy"></div><h3>Premium Teeth Whitening Kit</h3><p>LED kit, 40 uses</p><p class="price">฿990</p><a class="btn btn--line" href="https://shopee.co.th/whitelab_official" target="_blank" rel="noopener" aria-label="Buy Premium Teeth Whitening Kit on Shopee">Buy on Shopee</a></article>
+          <article class="p"><div class="ph"><img src="https://down-th.img.susercontent.com/file/th-11134207-7ra0g-md77t89dej7p39" width="1024" height="1024" alt="" loading="lazy"></div><h3>Whitening Corrector</h3><p>Purple corrector, 30 ml</p><p class="price">Price to confirm</p><a class="btn btn--line" href="https://shopee.co.th/whitelab_official" target="_blank" rel="noopener" aria-label="Buy Whitening Corrector on Shopee">Buy on Shopee</a></article>
+          <article class="p"><div class="ph"><img src="https://down-th.img.susercontent.com/file/th-11134207-81ztm-mwh2mngdynevdb" width="1024" height="1024" alt="" loading="lazy"></div><h3>Night Time Gummies</h3><p>77 Essentials, 30 gummies</p><p class="price">Price to confirm</p><a class="btn btn--line" href="https://shopee.co.th/whitelab_official" target="_blank" rel="noopener" aria-label="Buy Night Time Gummies on Shopee">Buy on Shopee</a></article>
+          <article class="p"><div class="ph"><img src="https://down-th.img.susercontent.com/file/th-11134207-81zth-mw7cyvdmwv807c" width="1024" height="1024" alt="" loading="lazy"></div><h3>Peachy Daily Dose</h3><p>It Gummy, 60 gummies</p><p class="price">Price to confirm</p><a class="btn btn--line" href="https://shopee.co.th/whitelab_official" target="_blank" rel="noopener" aria-label="Buy Peachy Daily Dose on Shopee">Buy on Shopee</a></article>
         </div>
-        <p class="muted" style="margin-top:28px">Prices to confirm. Dietary supplements have no effect in preventing or curing disease.</p>
+        <p class="note shopnote">Dietary supplements have no effect in preventing or curing disease.</p>
       </div>
     </section>
 
-    <!-- HERO PRODUCT -->
-    <section class="sec" id="kit" style="background:#f4f1ec">
-      <div class="wrap hero-product">
-        <div class="ph"><img src="https://down-th.img.susercontent.com/file/th-11134207-81zto-mnsq5y22peko18" alt="WhiteLab teeth whitening kit set" loading="lazy"></div>
+    <section class="sec sec--sand" id="kit">
+      <div class="wrap kit">
+        <img src="https://down-th.img.susercontent.com/file/th-11134207-81zto-mnsq5y22peko18" width="1024" height="1024" alt="WhiteLab teeth whitening kit set" loading="lazy">
         <div>
-          <span class="kicker">The signature</span>
-          <h2>The Premium<br><i>Whitening Kit.</i></h2>
+          <h2>The Premium Whitening Kit</h2>
           <p>A wireless LED mouthpiece and gel, made for a few quiet minutes at home. Always follow the directions on the label.</p>
-          <ul class="specs">
-            <li><span>In the box</span><span>LED mouthpiece, gel, shade guide (to confirm)</span></li>
-            <li><span>Uses</span><span>40 per kit</span></li>
-            <li><span>Session</span><span>As stated on the label</span></li>
-            <li><span>Registration</span><span>Thai FDA cosmetic notification (to confirm)</span></li>
-          </ul>
-          <div class="hero-cta" style="justify-content:flex-start"><a class="btn" href="https://shopee.co.th/whitelab_official" target="_blank" rel="noopener">Shop · ฿990</a><a class="btn btn--line" href="teeth-whitening.html">How it works</a></div>
+          <dl class="specs">
+            <div><dt>In the box</dt><dd>LED mouthpiece, gel, shade guide (to confirm)</dd></div>
+            <div><dt>Session</dt><dd>As stated on the label</dd></div>
+            <div><dt>Registration</dt><dd>Thai FDA cosmetic notification (to confirm)</dd></div>
+          </dl>
+          <div class="cta"><a class="btn" href="https://shopee.co.th/whitelab_official" target="_blank" rel="noopener">Buy on Shopee, ฿990</a><a class="btn btn--line" href="teeth-whitening.html">How it works</a></div>
         </div>
       </div>
     </section>
 
-    <!-- BRAND HOUSE -->
-    <section class="sec house" id="house" style="background:#fff">
+    <section class="sec" id="house">
       <div class="wrap">
-        <span class="kicker">The house of WhiteLab</span>
-        <h2>One house, <i>four lines.</i></h2>
-        <p style="max-width:560px">Every product sits under one name customers already trust, with a clear role for each line.</p>
+        <h2>One house, four lines</h2>
+        <p style="max-width:560px">Every product sits under the WhiteLab name, with a clear role for each line.</p>
         <div class="lines">
-          <a href="teeth-whitening.html"><small>Oral care</small><h3>WhiteLab</h3><p>Teeth whitening kit, corrector, mouth spray.</p></a>
-          <a href="77-essentials.html"><small>Wellness</small><h3>77 Essentials</h3><p>Daily supplements and drinks.</p></a>
-          <a href="it-girl.html"><small>Gummies</small><h3>It Gummy</h3><p>Tasty daily gummies.</p></a>
-          <a href="skinn.html"><small>Skincare</small><h3>Skinn</h3><p>Hydrogel masks and care.</p></a>
+          <a href="teeth-whitening.html"><h3>WhiteLab</h3><p>Teeth whitening kit, corrector, mouth spray.</p></a>
+          <a href="77-essentials.html"><h3>77 Essentials</h3><p>Daily supplements and drinks.</p></a>
+          <a href="it-girl.html"><h3>It Gummy</h3><p>Tasty daily gummies.</p></a>
+          <a href="skinn.html"><h3>Skinn</h3><p>Hydrogel masks and skincare.</p></a>
         </div>
       </div>
     </section>
 
-    <!-- REVIEWS -->
-    <section class="sec" style="background:#f4f1ec">
-      <div class="wrap">
-        <div class="head"><div><span class="kicker">Reviews</span><h2>In their <i>words.</i></h2></div></div>
-        <div class="quotes">
-          <div class="q"><span class="sample">Sample</span><p>“Easy to fit into my evening routine.”</p><span class="muted">— [Customer name, with permission]</span></div>
-          <div class="q"><span class="sample">Sample</span><p>“So much easier than booking a clinic.”</p><span class="muted">— [Customer name, with permission]</span></div>
-          <div class="q"><span class="sample">Sample</span><p>“The team answered everything on LIVE.”</p><span class="muted">— [Customer name, with permission]</span></div>
-        </div>
-      </div>
-    </section>
+    <!-- REVIEWS: left out until WhiteLab has real reviews that customers agreed to share.
+         The sample cards are still in index.html. -->
 
-    <!-- FOUNDER -->
-    <section class="sec" id="story">
+    <section class="sec sec--sand" id="story">
       <div class="wrap founder">
         <div class="portrait"><div>Thime<small>Founder portrait to come</small></div></div>
         <div>
-          <span class="kicker">Our story</span>
-          <h2>Built one<br><i>LIVE at a time.</i></h2>
+          <h2>Built one LIVE at a time</h2>
           <p>WhiteLab started with a founder, a phone and a product he believed in. Today a small team in Bangkok still talks to customers every day.</p>
           <a class="u" href="about.html">Read our story</a>
         </div>
       </div>
     </section>
 
-    <!-- JOIN -->
     <section class="sec join">
       <div class="wrap">
-        <span class="kicker" style="color:#fff">Join WhiteLab</span>
-        <h2>First to know, <i>first to smile.</i></h2>
-        <p>New launches, LIVE-only offers and care tips.</p>
-        <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;padding:14px;margin:0;color:#fff&quot;>Thanks! (Mockup: nothing was sent.)</p>'">
-          <input type="email" placeholder="Your email" aria-label="Email"><button type="submit">Sign up</button>
-        </form>
-        <p class="muted" style="margin-top:14px">Or add LINE @whitelabth</p>
+        <h2>Ask us anything on LINE</h2>
+        <p>New launches, LIVE-only offers and care tips too.</p>
+        <a class="btn" href="https://line.me/R/ti/p/@whitelabth" target="_blank" rel="noopener">Add @whitelabth</a>
       </div>
     </section>
   </main>
@@ -278,12 +265,12 @@
   <footer>
     <div class="wrap">
       <div class="fgrid">
-        <div><div class="brand" style="color:#fff;justify-self:start">WhiteLab</div><p style="margin-top:14px;color:#bdb9b2">Smile with Confidence.</p></div>
-        <div><h4>Shop</h4><a href="#kit">Teeth whitening</a><a href="77-essentials.html">77 Essentials</a><a href="it-girl.html">It Gummy</a><a href="skinn.html">Skinn</a></div>
-        <div><h4>Help</h4><a href="th.html#faq">FAQ</a><a href="https://line.me/R/ti/p/@whitelabth" target="_blank" rel="noopener">Contact on LINE</a><a href="#">Shipping &amp; returns</a></div>
-        <div><h4>Follow</h4><a href="https://www.tiktok.com/@whitelabth" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/whitelabth/" target="_blank" rel="noopener">Instagram</a><a href="https://shopee.co.th/whitelab_official" target="_blank" rel="noopener">Shopee</a></div>
+        <div><span class="brand">WhiteLab</span><p>Smile with Confidence.</p></div>
+        <div><h3>Shop</h3><a href="teeth-whitening.html">Teeth whitening</a><a href="77-essentials.html">77 Essentials</a><a href="it-girl.html">It Gummy</a><a href="skinn.html">Skinn</a></div>
+        <div><h3>Help</h3><a href="th.html#faq">FAQ</a><a href="https://line.me/R/ti/p/@whitelabth" target="_blank" rel="noopener">Orders and shipping on LINE</a></div>
+        <div><h3>Follow</h3><a href="https://www.tiktok.com/@whitelabth" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/whitelabth/" target="_blank" rel="noopener">Instagram</a><a href="https://shopee.co.th/whitelab_official" target="_blank" rel="noopener">Shopee</a></div>
       </div>
-      <div class="legal"><span>© WhiteLab Essentials Co., Ltd. · Bangkok, Thailand</span><a class="regionpick" href="th.html">🌐 Thailand · ฿ THB · English / ไทย</a></div>
+      <div class="legal"><span>© WhiteLab Essentials Co., Ltd., Bangkok, Thailand</span><a href="th.html" lang="th">ดูเว็บไซต์ภาษาไทย</a></div>
     </div>
   </footer>
 </body>
