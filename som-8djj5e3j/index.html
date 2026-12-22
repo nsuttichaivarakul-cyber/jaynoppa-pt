@@ -12,7 +12,7 @@
     --bg:#f6f1ea; --panel:#ffffff; --cell:#fffdfa; --line:#e7ddd2;
     --text:#2a2231; --muted:#7d7180;
     --accent:#8c3b62;           /* Som theme: berry */
-    --pt:#8c3b62; --run:#5f8a6a; --str:#5b7493; --easy:#9ab489; --rest:#d8cec3; --test:#c9973a;
+    --pt:#8c3b62; --run:#5f8a6a; --str:#5b7493; --easy:#9ab489; --rest:#d8cec3; --test:#c9973a; --race:#2a2231;
     --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'DM Mono',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -92,9 +92,9 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="tag">Jay PT · HYROX Calendar · Block 1</div>
+    <div class="tag">Jay PT · HYROX Calendar · 12 weeks</div>
     <h1>Som<span>.</span></h1>
-    <div class="sub">HYROX Women's Doubles · Sun 14 Feb 2027 · 23 Nov – 3 Jan</div>
+    <div class="sub">HYROX Women's Doubles · Sun 14 Feb 2027 · 23 Nov – 14 Feb</div>
     <div class="motto">Strong, steady, every week.</div>
     <div class="stats">
       <div class="stat"><b id="countdown">—</b><small>Days to race</small></div>
@@ -105,9 +105,11 @@
     <div class="paces">
       <h3>Paces (provisional)</h3>
       <div class="pace-row">
-        <span><em>All runs</em> 8:00–8:30/km</span>
-        <span><em>Walk</em> brisk</span>
-        <span><em>Strides</em> ~6:00/km</span>
+        <span><em>Easy + Saturday</em> 7:30–8:00/km</span>
+        <span><em>1 km reps</em> 6:15–6:30/km</span>
+        <span><em>500 m runs</em> ~6:00/km</span>
+        <span><em>Strides</em> ~5:30/km</span>
+        <span><em>Race runs</em> 6:30–7:00/km</span>
       </div>
     </div>
     <div class="legend">
@@ -117,6 +119,7 @@
       <span><i style="background:var(--str)"></i>Strength</span>
       <span><i style="background:var(--test)"></i>Test</span>
       <span><i style="background:var(--rest)"></i>Rest</span>
+      <span><i style="background:var(--race)"></i>Race</span>
     </div>
   </header>
 
@@ -126,7 +129,8 @@
     Run:walk ratio = minutes running : minutes walking, repeated.<br>
     Runs are time-based. Distances are estimates.<br>
     Training days other than Monday are provisional.<br>
-    Pace reset after Sat 2 Jan.
+    Weekly minutes do not include runs in PT sessions.<br>
+    Pace reset after the 30-min test on Sat 2 Jan.
   </footer>
 </div>
 
@@ -138,6 +142,11 @@ const MON_A = () => ({
   blocks:[{h:"PT with Jay", items:[["Session","Programmed with Jay on the day"]]}]
 });
 
+const PT_RUN = (reps, dist, pace, sub="") => ({
+  type:"pt", title:"PT with Jay", sub:`${reps} × ${dist} + stations${sub}`,
+  blocks:[{h:"PT with Jay", items:[["Run",`${reps} × ${dist}`],["Run pace",pace],["After each run","1 station"],["Stations","Programmed with Jay on the day"]]}]
+});
+
 const THU = sets => ({
   type:"str", title:"Strength", sub:"Gym · " + sets + " sets",
   blocks:[{h:"Strength", items:[
@@ -147,6 +156,9 @@ const THU = sets => ({
 });
 
 const RUN = (title, sub, items, note, type="run") => ({type, title, sub, blocks:[{h:title, items, note}]});
+const P = "7:30–8:00/km";
+const EASY = (min, km, title="Easy", type="easy") => RUN(`${title} · ${min} min`,"Continuous",[["Continuous",`${min} min`],["Pace",P],["Est. distance",`~${km} km`]],null,type);
+const REPS = n => RUN(`${n} × 1 km`,"6:15–6:30/km · 2 min rest",[["Warm-up","5 min easy"],["Reps",`${n} × 1 km`],["Pace","6:15–6:30/km"],["Rest","2 min"]]);
 const REST = {type:"rest", title:"Rest", sub:""};
 
 const weeks = [
@@ -177,22 +189,31 @@ const weeks = [
     RUN("Run · 25 min","Continuous",[["Continuous","25 min"],["Pace","8:00–8:30/km"],["Est. distance","~3.0 km"]]),
     REST]},
   {n:5, start:"2026-12-21", vol:77, days:[
-    MON_A(), REST,
-    RUN("Run · 30 min","Continuous",[["Continuous","30 min"],["Pace","8:00–8:30/km"],["Est. distance","~3.6 km"]]),
-    THU(3),
-    RUN("Easy · 15 min","Continuous",[["Continuous","15 min"],["Pace","8:00–8:30/km"],["Est. distance","~1.8 km"]],null,"easy"),
-    RUN("Run · 32 min","Continuous",[["Continuous","32 min"],["Pace","8:00–8:30/km"],["Est. distance","~3.9 km"]]),
-    REST]},
+    MON_A(), REST, EASY(30,"3.9","Run","run"), THU(3), EASY(15,"1.9"), EASY(32,"4.1","Run","run"), REST]},
   {n:6, start:"2026-12-28", vol:83, days:[
     MON_A(), REST,
-    RUN("Run · 30 min + strides","Continuous + 4 × 20 s",[["Continuous","30 min"],["Pace","8:00–8:30/km"],["Strides","4 × 20 s @ ~6:00/km"],["Strides rest","60 s walk"]]),
-    THU(3),
-    RUN("Easy · 15 min","Continuous",[["Continuous","15 min"],["Pace","8:00–8:30/km"],["Est. distance","~1.8 km"]],null,"easy"),
-    RUN("Run · 38 min","Continuous",[["Continuous","38 min"],["Pace","8:00–8:30/km"],["Est. distance","~4.6 km"]],"Pace reset after this run"),
+    RUN("Run · 30 min + strides","Continuous + 4 × 20 s",[["Continuous","30 min"],["Pace",P],["Strides","4 × 20 s @ ~5:30/km"],["Strides rest","60 s walk"]]),
+    THU(3), EASY(15,"1.9"),
+    RUN("30-min run test","After 8 min warm-up",[["Warm-up","8 min easy"],["Test","30 min, max distance"],["Record","Distance + km splits"],["Last test (25 Nov)","4.05 km · 7:26/km"]],"Pace reset after this test","test"),
     REST]},
+  {n:7, start:"2027-01-04", vol:88, pt:"3 km", days:[
+    PT_RUN(6,"500 m","~6:00/km"), REST, REPS(4), THU(3), EASY(15,"1.9"), EASY(42,"5.4","Run","run"), REST]},
+  {n:8, start:"2027-01-11", vol:65, pt:"2 km", deload:true, days:[
+    PT_RUN(4,"500 m","~6:00/km"), REST, EASY(20,"2.6"), THU(2), EASY(15,"1.9"), EASY(30,"3.9","Run","run"), REST]},
+  {n:9, start:"2027-01-18", vol:93, pt:"4 km", days:[
+    PT_RUN(5,"800 m","6:15–6:30/km"), REST, REPS(4), THU(3), EASY(15,"1.9"), EASY(47,"6.1","Run","run"), REST]},
+  {n:10, start:"2027-01-25", vol:98, pt:"4.8 km", badge:"PEAK", days:[
+    PT_RUN(6,"800 m","6:15–6:30/km"), REST, REPS(4), THU(3), EASY(15,"1.9"), EASY(52,"6.7","Run","run"), REST]},
+  {n:11, start:"2027-02-01", vol:69, pt:"2 km", badge:"TAPER", days:[
+    PT_RUN(4,"500 m","~6:00/km"), REST, REPS(3), THU(2), EASY(15,"1.9"), EASY(30,"3.9","Run","run"), REST]},
+  {n:12, start:"2027-02-08", vol:15, pt:"1.5 km", badge:"RACE WEEK", days:[
+    PT_RUN(3,"500 m","~6:00/km"," · light"), REST,
+    RUN("Easy · 15 min + strides","Continuous + 4 × 20 s",[["Continuous","15 min"],["Pace",P],["Strides","4 × 20 s @ ~5:30/km"],["Strides rest","60 s walk"]],null,"easy"),
+    REST, REST, REST,
+    {type:"race", title:"RACE DAY", sub:"HYROX Women's Doubles", blocks:[{h:"Race", items:[["Event","HYROX Women's Doubles"],["Target","Sub 1:40"],["Runs","8 × 1 km @ 6:30–7:00/km"]]}]}]},
 ];
 
-const COLORS = {pt:"var(--pt)", run:"var(--run)", easy:"var(--easy)", str:"var(--str)", test:"var(--test)", rest:"var(--rest)"};
+const COLORS = {pt:"var(--pt)", run:"var(--run)", easy:"var(--easy)", str:"var(--str)", test:"var(--test)", rest:"var(--rest)", race:"var(--race)"};
 const DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fmt = d => d.getDate() + " " + MONTHS[d.getMonth()];
@@ -210,7 +231,7 @@ weeks.forEach((w, wi) => {
   const end = new Date(y, m-1, d+6);
   const sec = document.createElement("section");
   sec.className = "week";
-  sec.innerHTML = `<div class="week-head"><h2>Week ${w.n}${w.deload?'<span class="badge">EASIER WEEK</span>':''}<small>${fmt(start)} – ${fmt(end)}</small></h2><div class="vol">Run ${w.vol} min</div></div>`;
+  sec.innerHTML = `<div class="week-head"><h2>Week ${w.n}${w.deload||w.badge?`<span class="badge">${w.badge||"EASIER WEEK"}</span>`:''}<small>${fmt(start)} – ${fmt(end)}</small></h2><div class="vol">Run ${w.vol} min${w.pt?` + ${w.pt} with Jay`:""}</div></div>`;
   const grid = document.createElement("div"); grid.className = "grid";
   const panel = document.createElement("div"); panel.className = "detail";
   w.days.forEach((s, di) => {
